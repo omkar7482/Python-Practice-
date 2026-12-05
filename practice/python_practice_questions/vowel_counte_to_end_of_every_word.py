@@ -1,5 +1,5 @@
 def vowel_counte_to_end_of_every_word(a):
-    list_of_word = a.split(" ")
+    list_of_word = a.split()
     vowels = "AEIOUaeiou"
     list_of_vowel_counted = []
     count = 0 
