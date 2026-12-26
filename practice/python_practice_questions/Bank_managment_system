@@ -1,46 +1,77 @@
 class Bank:
     def __init__(self):
+        self.acc_no = 10001
         self.account = {}
 
     def create_account(self):
-        account_number = int(input("Enter your Account Number: "))
-        if account_number in self.account:
-            print("Account already exists! ")
-        else:
-            name = input("Enter Your name: ")
-            age = int(input("Enter Your Age: "))
-            initial_balance = float(input("Deposite your initial balance: "))
-            if initial_balance >= 0 :
-                self.account[account_number]["balance"] = initial_balance
-                self.account[account_number] = {
-                    "name" : name,
-                    "age" : age ,
-                    "Transections" : []
-                }
-                
-            else:
-                initial_balance = float(input("Inital Balance Must be greater than \"0\"! Re-enter your inital balance. "))
-            self.account[account_number]["Transections"].append(f"Your initaliy deposited {balance} Rs.")
-            # Transections.append(f"Your initial deposite is {balance} Rs.")
-            print(f"Accont {account_number} created for {name}.")
+        account_number = self.acc_no + 1
+        name = input("Enter Your name: ")
+        while True:
+            try:
+                age = int(input("Enter your age: "))
+            except:
+                print ("Age must be integer!!!")
+            else :
+                break
+      
+        while True:
+            try:
+                initial_balance = float(input("Deposite your initial balance: "))
+            except:
+                print ("Deposite amount must be integer or float!!!")
+            else :
+                break
+        
+        self.account[account_number] = {
+            "name" : name,
+            "age" : age ,
+            "balance" : initial_balance,
+            "Transections" : []
+        }
+
+        self.account[account_number]["Transections"].append(f"Your initaliy deposited {initial_balance} Rs.")
+        print(f"Accont {account_number} created for {name}.")
+        self.acc_no = self.acc_no + 1
 
 
     def deposite(self):
-        account_number = int(input("Enter your Account Number: "))
+        while True:
+            try:
+                account_number = int(input("Enter your Account Number: "))
+            except:
+                print ("Account no must be integer!!!")
+            else :
+                break
+          
+          
         if account_number in self.account:
-            amount_to_deposite = float(input("Amount to be Deposite: "))
+            while True:
+                try:
+                    amount_to_deposite = float(input("Amount to be Deposite: "))
+                except:
+                    print ("Amount must be integer or float!!!")
+                else :
+                    break
+            
             if amount_to_deposite > 0 :
                 self.account[account_number]["balance"] += amount_to_deposite
                 print(f"Amount {amount_to_deposite} Rs is deposited in A/C {account_number}.")
-                self.account[account_number]["Transections"].append(f"You have deposited {amount_to_deposite} Rs.") 
+                self.account[account_number]["Transections"].append(f"You have deposited {amount_to_deposite} Rs.")
             else:
                 print("Amount Shuld Must Be greater than \"0\"!")
         else:
-          print("Account didn't Exist! ")
+            print("Account didn't Exist! ")
 
 
     def check_balance(self):
-        account_number = int(input("Enter your Account Number: "))
+        while True:
+            try:
+                account_number = int(input("Enter your Account Number: "))
+            except:
+                print ("Account no must be integer!!!")
+            else :
+                break
+            
         if account_number in self.account:
             print(f"your Account Balance is {self.account[account_number]["balance"]} Rs.")
 
@@ -48,28 +79,50 @@ class Bank:
             print("Account didn't Exist! ")
 
     def withdraw(self):
-        account_number = int(input("Enter your Account Number: "))
+        while True:
+            try:
+                account_number = int(input("Enter your Account Number: "))
+            except:
+                print ("Account number must be integer or float!!!")
+            else :
+                break
+         
         if account_number in self.account:
-            amount_to_withdraw = float(input("Amount to be Withdraw: "))
+            while True:
+                try:
+                    amount_to_withdraw = float(input("Amount to be Withdraw: "))
+                except:
+                    print ("Amount must be integer or float!!!")
+                else :
+                    break
+                
             if amount_to_withdraw > 0 :
-              if amount_to_withdraw <= self.account[account_number]["balance"]:
-                self.account[account_number]["balance"] -= amount_to_withdraw
-                self.account[account_number]["Transections"].append(f"{amount_to_withdraw} Rs has been withdrew.")
-              else:
-                print("Insufficient Balance! ")
+                if amount_to_withdraw <= self.account[account_number]["balance"]:
+                    self.account[account_number]["balance"] -= amount_to_withdraw
+                    self.account[account_number]["Transections"].append(f"{amount_to_withdraw} Rs has been withdrew.")
+                else:
+                    print("Insufficient Balance! ")
             else:
                 print("Amount Shuld Must Be greater than \"0\"")
         else:
-          print("Account didn't Exist! ")
+            print("Account didn't Exist! ")
 
     def last_transections(self):
-        account_number = int(input("Enter your Account Number: "))
+        while True:
+            try:
+                account_number = int(input("Enter your Account Number: "))
+            except:
+                print ("Account number must be integer or float!!!")
+            else :
+                break
+        # account_number = int(input("Enter your Account Number: "))
         if account_number in self.account:
             for i in self.account[account_number]["Transections"][-5:]:
                 print(i)
         else :
             print("Account Didn't Exist ! ")
-            
+
+
 
 
 def main():
