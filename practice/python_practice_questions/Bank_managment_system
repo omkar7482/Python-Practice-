@@ -12,7 +12,10 @@ class Bank:
             except:
                 print ("Age must be integer!!!")
             else :
-                break
+                if age > 14:
+                    break
+                print("Age must be greater than \"14\"!!!")
+                
       
         while True:
             try:
@@ -20,8 +23,9 @@ class Bank:
             except:
                 print ("Deposite amount must be integer or float!!!")
             else :
-                break
-        
+                if initial_balance > 0:
+                    break
+                print("Inital Balance must be greate than \"0\"!!!")
         self.account[account_number] = {
             "name" : name,
             "age" : age ,
@@ -55,12 +59,12 @@ class Bank:
             
             if amount_to_deposite > 0 :
                 self.account[account_number]["balance"] += amount_to_deposite
-                print(f"Amount {amount_to_deposite} Rs is deposited in A/C {account_number}.")
+                print(f"Amount {amount_to_deposite} Rs is deposited in A/C {account_number}. Updated balance is {self.account[account_number]["balance"]} Rs.")
                 self.account[account_number]["Transections"].append(f"You have deposited {amount_to_deposite} Rs.")
             else:
-                print("Amount Shuld Must Be greater than \"0\"!")
+                print("Amount Shuld Must Be greater than \"0\"!!!")
         else:
-            print("Account didn't Exist! ")
+            print("Account didn't Exist!!! ")
 
 
     def check_balance(self):
@@ -76,7 +80,7 @@ class Bank:
             print(f"your Account Balance is {self.account[account_number]["balance"]} Rs.")
 
         else:
-            print("Account didn't Exist! ")
+            print("Account didn't Exist!!! ")
 
     def withdraw(self):
         while True:
@@ -101,9 +105,9 @@ class Bank:
                     self.account[account_number]["balance"] -= amount_to_withdraw
                     self.account[account_number]["Transections"].append(f"{amount_to_withdraw} Rs has been withdrew.")
                 else:
-                    print("Insufficient Balance! ")
+                    print("Insufficient Balance!!! ")
             else:
-                print("Amount Shuld Must Be greater than \"0\"")
+                print("Amount Shuld Must Be greater than \"0\"!!!")
         else:
             print("Account didn't Exist! ")
 
@@ -120,7 +124,7 @@ class Bank:
             for i in self.account[account_number]["Transections"][-5:]:
                 print(i)
         else :
-            print("Account Didn't Exist ! ")
+            print("Account Didn't Exist!!! ")
 
 
 
